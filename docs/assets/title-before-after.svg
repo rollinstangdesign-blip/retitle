@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Refresh Session Title before and after</title>
+  <desc id="desc">A stale opening title becomes a dated, outcome-focused title after a long task is completed.</desc>
+  <rect width="1200" height="630" fill="#f5f5f7"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <text x="72" y="76" fill="#111827" font-size="34" font-weight="700">让会话标题跟上真正完成的工作</text>
+    <text x="72" y="112" fill="#6b7280" font-size="18">The opening prompt starts the conversation. The final outcome should name it.</text>
+
+    <rect x="72" y="154" width="438" height="344" rx="22" fill="#ffffff" stroke="#e5e7eb"/>
+    <circle cx="105" cy="190" r="6" fill="#d1d5db"/>
+    <text x="124" y="197" fill="#6b7280" font-size="17" font-weight="600">对话开始</text>
+    <text x="104" y="246" fill="#111827" font-size="25" font-weight="700">帮我看看登录流程的问题</text>
+    <rect x="104" y="282" width="160" height="32" rx="16" fill="#f3f4f6"/>
+    <text x="126" y="304" fill="#6b7280" font-size="14">开场自动生成</text>
+    <line x1="104" y1="346" x2="476" y2="346" stroke="#e5e7eb"/>
+    <text x="104" y="382" fill="#9ca3af" font-size="15">需求澄清</text>
+    <text x="196" y="382" fill="#9ca3af" font-size="15">→</text>
+    <text x="226" y="382" fill="#9ca3af" font-size="15">问题定位</text>
+    <text x="318" y="382" fill="#9ca3af" font-size="15">→</text>
+    <text x="348" y="382" fill="#9ca3af" font-size="15">修复验证</text>
+    <text x="104" y="438" fill="#b45309" font-size="16" font-weight="600">标题仍停留在第一句话</text>
+    <text x="104" y="466" fill="#9ca3af" font-size="14">很难从历史列表判断最终做成了什么</text>
+
+    <circle cx="600" cy="326" r="34" fill="#111827"/>
+    <path d="M585 326h28m-10-10 10 10-10 10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="690" y="154" width="438" height="344" rx="22" fill="#ffffff" stroke="#d1fae5"/>
+    <circle cx="723" cy="190" r="6" fill="#10b981"/>
+    <text x="742" y="197" fill="#047857" font-size="17" font-weight="600">重大任务完成并验证</text>
+    <text x="722" y="246" fill="#111827" font-size="25" font-weight="700">0726 登录流程｜鉴权边界修复</text>
+    <rect x="722" y="282" width="74" height="32" rx="16" fill="#ecfdf5"/>
+    <text x="741" y="304" fill="#047857" font-size="14" font-weight="600">0726</text>
+    <rect x="806" y="282" width="100" height="32" rx="16" fill="#eff6ff"/>
+    <text x="824" y="304" fill="#1d4ed8" font-size="14" font-weight="600">登录流程</text>
+    <rect x="916" y="282" width="150" height="32" rx="16" fill="#f5f3ff"/>
+    <text x="937" y="304" fill="#6d28d9" font-size="14" font-weight="600">鉴权边界修复</text>
+    <line x1="722" y1="346" x2="1094" y2="346" stroke="#e5e7eb"/>
+    <text x="722" y="382" fill="#4b5563" font-size="15">完成日期</text>
+    <text x="814" y="382" fill="#4b5563" font-size="15">＋</text>
+    <text x="850" y="382" fill="#4b5563" font-size="15">核心对象</text>
+    <text x="942" y="382" fill="#4b5563" font-size="15">＋</text>
+    <text x="978" y="382" fill="#4b5563" font-size="15">最终成果</text>
+    <text x="722" y="438" fill="#047857" font-size="16" font-weight="600">标题成为可搜索的工作索引</text>
+    <text x="722" y="466" fill="#6b7280" font-size="14">不用重新打开对话，也能一眼识别上下文</text>
+
+    <text x="600" y="564" text-anchor="middle" fill="#111827" font-size="20" font-weight="650">Refresh Session Title · Codex + Claude Code</text>
+    <text x="600" y="594" text-anchor="middle" fill="#6b7280" font-size="15">Official interfaces · Exact current session · Read-back verification</text>
+  </g>
+</svg>
