@@ -18,6 +18,13 @@ POLICY = (
     / "scripts"
     / "title_policy.py"
 )
+GLOBAL_MANAGER = (
+    ROOT
+    / "skills"
+    / "retitle"
+    / "scripts"
+    / "manage_global_agents.py"
+)
 
 
 class SkillContractTests(unittest.TestCase):
@@ -30,6 +37,7 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("Never edit SQLite, JSONL", text)
         self.assertIn("MMDD anchor｜outcome", text)
         self.assertIn("32 half-width display cells", text)
+        self.assertIn("Manage global Codex opt-in", text)
 
     def test_helper_uses_sdk_not_private_storage(self) -> None:
         text = HELPER.read_text(encoding="utf-8")
@@ -56,6 +64,14 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("Current Codex hooks execute only `command` handlers", hook_reference)
         self.assertIn("remain opt-in", hook_reference)
         self.assertNotIn("edit the transcript", hook_reference.lower())
+
+    def test_global_manager_owns_a_marked_block(self) -> None:
+        text = GLOBAL_MANAGER.read_text(encoding="utf-8")
+        self.assertIn("retitle:global-policy:start", text)
+        self.assertIn("AGENTS.override.md", text)
+        self.assertIn("AGENTS.md", text)
+        self.assertIn("os.replace", text)
+        self.assertNotIn("sqlite", text.lower())
 
     def test_public_docs_distinguish_claude_surfaces(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
