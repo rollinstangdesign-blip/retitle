@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rename one Claude Code session through the official Claude Agent SDK."""
+"""Rename one Claude Code CLI session through the official Claude Agent SDK."""
 
 from __future__ import annotations
 
@@ -202,7 +202,7 @@ def perform_rename(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Rename the calling Claude Code session through the official SDK."
+        description="Rename the calling Claude Code CLI session through the official SDK."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("check", help="Check whether the official SDK is available.")

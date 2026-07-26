@@ -1,9 +1,9 @@
 ---
-name: refresh-session-title
-description: Refresh the active Codex or Claude Code session title after a substantial task has been completed and verified. Use when the conversation's original title is stale, the goal changed materially, the delivered result is more specific than the opening request, or the user explicitly asks to rename the current session. Do not use for partial, blocked, trivial, or ordinary conversational turns.
+name: retitle
+description: Refresh the active Codex or Claude Code CLI session title after a substantial task has been completed and verified. Use when the conversation's original title is stale, the goal changed materially, the delivered result is more specific than the opening request, or the user explicitly asks to rename the current session. Do not use on Claude Desktop or for partial, blocked, trivial, or ordinary conversational turns.
 ---
 
-# Refresh Session Title
+# Retitle
 
 Update only the calling session's native title. Derive the title from the conversation context currently available to the agent and write it through an official platform interface.
 
@@ -68,7 +68,7 @@ If the user explicitly supplies an exact title, preserve it even when it does no
 
 If the tool is unavailable, report the Codex surface as unsupported. You may show `/rename <title>` as a manual fallback, but do not report an automatic update.
 
-#### Claude Code
+#### Claude Code CLI
 
 Read [references/platform-adapters.md](references/platform-adapters.md), then run:
 
@@ -81,6 +81,8 @@ Read [references/platform-adapters.md](references/platform-adapters.md), then ru
 ```
 
 Require JSON output with `status: "renamed"` and `verified: true`. If the helper reports a missing SDK, provide the prerequisite from `scripts/requirements-claude.txt`; do not install it automatically.
+
+This adapter supports Claude Code CLI sessions only. Claude Desktop does not expose a non-interactive native session-title interface usable by this skill. On Claude Desktop, propose the title without claiming or attempting an update.
 
 ### 5. Report the result
 

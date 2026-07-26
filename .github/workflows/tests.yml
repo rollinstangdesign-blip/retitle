@@ -29,9 +29,9 @@ jobs:
 
       - name: Verify Claude Agent SDK adapter imports
         run: |
-          python -m venv skills/refresh-session-title/.venv
-          skills/refresh-session-title/.venv/bin/pip install -r skills/refresh-session-title/scripts/requirements-claude.txt
-          skills/refresh-session-title/scripts/run_claude_rename.sh check
+          python -m venv skills/retitle/.venv
+          skills/retitle/.venv/bin/pip install -r skills/retitle/scripts/requirements-claude.txt
+          skills/retitle/scripts/run_claude_rename.sh check
 
       - name: Validate shell helper
-        run: sh -n skills/refresh-session-title/scripts/run_claude_rename.sh
+        run: sh -n skills/retitle/scripts/run_claude_rename.sh

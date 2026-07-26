@@ -3,18 +3,18 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "refresh-session-title" / "SKILL.md"
+SKILL = ROOT / "skills" / "retitle" / "SKILL.md"
 HELPER = (
     ROOT
     / "skills"
-    / "refresh-session-title"
+    / "retitle"
     / "scripts"
     / "rename_claude_session.py"
 )
 POLICY = (
     ROOT
     / "skills"
-    / "refresh-session-title"
+    / "retitle"
     / "scripts"
     / "title_policy.py"
 )
@@ -24,6 +24,7 @@ class SkillContractTests(unittest.TestCase):
     def test_skill_has_no_scaffold_placeholders(self) -> None:
         text = SKILL.read_text(encoding="utf-8")
         self.assertNotIn("TODO", text)
+        self.assertIn("name: retitle", text)
         self.assertIn("codex_app.set_thread_title", text)
         self.assertIn("run_claude_rename.sh", text)
         self.assertIn("Never edit SQLite, JSONL", text)
@@ -48,13 +49,20 @@ class SkillContractTests(unittest.TestCase):
         hook_reference = (
             ROOT
             / "skills"
-            / "refresh-session-title"
+            / "retitle"
             / "references"
             / "hook-integration.md"
         ).read_text(encoding="utf-8")
         self.assertIn("Current Codex hooks execute only `command` handlers", hook_reference)
         self.assertIn("remain opt-in", hook_reference)
         self.assertNotIn("edit the transcript", hook_reference.lower())
+
+    def test_public_docs_distinguish_claude_surfaces(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| Claude Code CLI |", readme)
+        self.assertIn("| Claude Desktop |", readme)
+        self.assertIn("不支持；只建议标题", readme)
+        self.assertNotIn("skills/refresh-session-title", readme)
 
 
 if __name__ == "__main__":
