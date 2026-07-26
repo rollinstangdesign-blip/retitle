@@ -1,6 +1,6 @@
 ---
 name: retitle
-description: Refresh the active Codex or Claude Code CLI session title after a substantial task has been completed and verified. Use when the conversation's original title is stale, the goal changed materially, the delivered result is more specific than the opening request, or the user explicitly asks to rename the current session. Do not use on Claude Desktop or for partial, blocked, trivial, or ordinary conversational turns.
+description: Refresh the active Codex or Claude Code CLI session title after a substantial task has been completed and verified, or manage Retitle's opt-in global Codex policy. Use when the conversation's original title is stale, the goal changed materially, the delivered result is more specific than the opening request, the user explicitly asks to rename the current session, or the user asks to enable, inspect, or disable automatic Retitle evaluation across Codex tasks. Do not use on Claude Desktop or for partial, blocked, trivial, or ordinary conversational turns.
 ---
 
 # Retitle
@@ -23,6 +23,26 @@ Update only the calling session's native title. Derive the title from the conver
 - **Unconfirmed implicit:** If neither condition holds, propose the title without writing it. Ask once whether automatic refreshes should be enabled for this conversation.
 
 Treat a previous verified update by this skill in the same conversation as evidence that automatic refreshes remain enabled, unless the user disables them.
+
+## Manage global Codex opt-in
+
+When the user asks to enable, inspect, or disable automatic Retitle evaluation across Codex tasks, use the bundled `scripts/manage_global_agents.py` manager.
+
+- `status` is read-only and may run without confirmation.
+- Before `enable` or `disable`, obtain explicit user approval because the command changes the active global Codex instructions file.
+- The manager selects a nonempty `~/.codex/AGENTS.override.md` when present; otherwise it selects `~/.codex/AGENTS.md`.
+- It owns only the marked `retitle:global-policy` block, preserves all other content, backs up an existing target before a change, writes atomically, and fails closed on malformed markers.
+- After a change, tell the user to start a new Codex task or restart Codex because global instructions are loaded at session startup.
+
+Run from this Skill directory:
+
+```bash
+python3 scripts/manage_global_agents.py enable
+python3 scripts/manage_global_agents.py status
+python3 scripts/manage_global_agents.py disable
+```
+
+Global opt-in means the agent evaluates Retitle once before the final response of each substantial completed and verified task. It does not rename ordinary conversation, incomplete work, or every response.
 
 ## Workflow
 

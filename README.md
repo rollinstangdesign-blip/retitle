@@ -156,6 +156,27 @@ sh "$HOME/.claude/skills/retitle/scripts/run_claude_rename.sh" check
 
 “自动”仅对当前会话生效。当前版本没有绑定全局 `Stop` Hook，因此不会在每次回复后额外运行一次判断。
 
+### 在所有 Codex 任务中启用
+
+告诉 Codex：
+
+```text
+使用 $retitle，为 Codex 启用全局自动标题刷新。
+```
+
+Retitle 会先请求你的明确同意，然后在当前生效的全局指令文件中加入一个有边界标记的受管区块：优先使用非空的 `~/.codex/AGENTS.override.md`，否则使用 `~/.codex/AGENTS.md`。已有内容会被保留；发生修改前会创建备份，并以原子方式写入。
+
+启用后，每个新 Codex 任务会在“重大任务已完成并验证”的最终回复前评估一次 Retitle。只有标题已经无法代表最终成果时才会改名；普通闲聊、计划阶段、未完成或受阻任务和微小修改仍会跳过。这不是绑定在每次回复后的全局 Hook，也不会为标题额外发起一次模型调用。
+
+查看状态或关闭：
+
+```text
+使用 $retitle，检查 Codex 全局自动标题刷新的状态。
+使用 $retitle，关闭 Codex 全局自动标题刷新。
+```
+
+启用或关闭后，请新开一个 Codex 任务或重启 Codex，让全局指令重新加载。管理脚本只增删 Retitle 自己的受管区块，不会静默安装，也不会改动其他工作约定。
+
 ## 安全边界
 
 - 只更新正在调用 Skill 的当前会话；
@@ -177,7 +198,7 @@ python3 -m unittest discover -s tests -v
 sh -n skills/retitle/scripts/run_claude_rename.sh
 ```
 
-测试覆盖标题格式、日期校验、显示宽度、会话 ID 绑定、Claude SDK 调用契约、写后回读以及私有存储禁用规则。
+测试覆盖标题格式、日期校验、显示宽度、会话 ID 绑定、Claude SDK 调用契约、写后回读、全局指令文件选择、备份、幂等、异常闭锁以及私有存储禁用规则。
 
 当前已验证环境快照（2026-07-26）：Codex Desktop 原生标题工具（配套 CLI `0.146.0-alpha.3.1`）、Claude Code CLI `2.1.185`、Claude Agent SDK `0.2.128`、Python `3.13`、macOS。Claude Desktop 的实际测试未发现可供 Skill 使用的非交互式原生重命名能力，因此明确列为不支持。其他版本和操作系统由 CI 的纯逻辑测试覆盖，不据此扩大原生界面支持声明。
 
