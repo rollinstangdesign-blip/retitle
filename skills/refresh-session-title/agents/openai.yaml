@@ -1,4 +1,0 @@
-interface:
-  display_name: "Refresh Session Title"
-  short_description: "Add a dated title after substantial verified work"
-  default_prompt: "Use $refresh-session-title after this substantial task is verified to apply an MMDD context-and-outcome title."

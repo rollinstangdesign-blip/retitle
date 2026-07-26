@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Refresh Session Title before and after</title>
+  <title id="title">Retitle before and after</title>
   <desc id="desc">A stale opening title becomes a dated, outcome-focused title after a long task is completed.</desc>
   <rect width="1200" height="630" fill="#f5f5f7"/>
 
@@ -44,7 +44,7 @@
     <text x="722" y="438" fill="#047857" font-size="16" font-weight="600">标题成为可搜索的工作索引</text>
     <text x="722" y="466" fill="#6b7280" font-size="14">不用重新打开对话，也能一眼识别上下文</text>
 
-    <text x="600" y="564" text-anchor="middle" fill="#111827" font-size="20" font-weight="650">Refresh Session Title · Codex + Claude Code</text>
+    <text x="600" y="564" text-anchor="middle" fill="#111827" font-size="20" font-weight="650">Retitle · Codex + Claude Code CLI</text>
     <text x="600" y="594" text-anchor="middle" fill="#6b7280" font-size="15">Official interfaces · Exact current session · Read-back verification</text>
   </g>
 </svg>

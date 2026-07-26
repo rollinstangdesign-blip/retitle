@@ -20,7 +20,7 @@ Official reference: <https://learn.chatgpt.com/docs/app-server#api-overview>
 
 The runtime title tool is host-dependent. Do not attempt to connect to an unknown App Server or derive a thread ID when the host does not expose the tool.
 
-## Claude Code
+## Claude Code CLI
 
 Use the official Claude Agent SDK mutation:
 
@@ -43,7 +43,8 @@ The v1 skill does not rely on lifecycle hooks. A future plugin may use official 
 ## Unsupported surfaces
 
 - A Codex host without a current-thread title tool.
-- Consumer Claude chat surfaces without Claude Code skill and SDK access.
+- Claude Desktop, which does not expose a non-interactive native session-title interface usable by this skill.
+- Other consumer Claude chat surfaces without Claude Code CLI skill and SDK access.
 - Any environment where the platform cannot provide the calling session or thread ID.
 
 On unsupported surfaces, output the proposed title and the unsupported reason. Do not mutate platform-owned storage.

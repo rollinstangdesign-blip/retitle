@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (
     ROOT
     / "skills"
-    / "refresh-session-title"
+    / "retitle"
     / "scripts"
     / "rename_claude_session.py"
 )
