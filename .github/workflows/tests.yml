@@ -31,7 +31,7 @@ jobs:
         run: |
           python -m venv skills/retitle/.venv
           skills/retitle/.venv/bin/pip install -r skills/retitle/scripts/requirements-claude.txt
-          skills/retitle/scripts/run_claude_rename.sh check
+          sh skills/retitle/scripts/run_claude_rename.sh check
 
       - name: Validate shell helper
         run: sh -n skills/retitle/scripts/run_claude_rename.sh

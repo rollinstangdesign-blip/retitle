@@ -73,7 +73,7 @@ If the tool is unavailable, report the Codex surface as unsupported. You may sho
 Read [references/platform-adapters.md](references/platform-adapters.md), then run:
 
 ```bash
-"${CLAUDE_SKILL_DIR}/scripts/run_claude_rename.sh" rename \
+sh "${CLAUDE_SKILL_DIR}/scripts/run_claude_rename.sh" rename \
   --session-id "${CLAUDE_SESSION_ID}" \
   --title "<title>" \
   --expected-mmdd "<MMDD>" \

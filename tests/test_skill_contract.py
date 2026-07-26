@@ -26,7 +26,7 @@ class SkillContractTests(unittest.TestCase):
         self.assertNotIn("TODO", text)
         self.assertIn("name: retitle", text)
         self.assertIn("codex_app.set_thread_title", text)
-        self.assertIn("run_claude_rename.sh", text)
+        self.assertIn('sh "${CLAUDE_SKILL_DIR}/scripts/run_claude_rename.sh"', text)
         self.assertIn("Never edit SQLite, JSONL", text)
         self.assertIn("MMDD anchor｜outcome", text)
         self.assertIn("32 half-width display cells", text)
