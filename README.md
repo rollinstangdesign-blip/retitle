@@ -122,7 +122,7 @@ cp -R skills/retitle "$HOME/.claude/skills/"
 python3 -m venv "$HOME/.claude/skills/retitle/.venv"
 "$HOME/.claude/skills/retitle/.venv/bin/pip" install \
   -r "$HOME/.claude/skills/retitle/scripts/requirements-claude.txt"
-"$HOME/.claude/skills/retitle/scripts/run_claude_rename.sh" check
+sh "$HOME/.claude/skills/retitle/scripts/run_claude_rename.sh" check
 ```
 
 安装后请新开一个 Claude Code CLI 会话。Claude Desktop 不适用这套安装与调用方式。
